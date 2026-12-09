@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "memory-pinned": {
+      "command": "npx",
+      "args": ["--yes=false", "@modelcontextprotocol/server-memory@2025.11.25"],
+      "env": {
+        "MEMORY_FILE_PATH": "${MCP_MEMORY_PATH}"
+      }
+    },
+    "docs-readonly": {
+      "url": "https://mcpgate.norynta.com/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+name: "MCPGate Security Scanner & Lockfile Guard"
+description: "Audit mcp.json manifests for tool poisoning, unpinned packages, and credential leaks, and enforce deterministic SHA-256 lockfiles in CI."
+author: "Norynta, Inc."
+branding:
+  icon: "lock"
+  color: "blue"
+inputs:
+  manifest:
+    description: "Path to the MCP manifest JSON file (e.g. mcp.json, .cursor/mcp.json, claude_desktop_config.json)"
+    required: false
+    default: "mcp.json"
+  fail-under:
+    description: "Minimum numeric audit score (0-100) required for CI to pass (set 0 for report-only)"
+    required: false
+    default: "70"
+  verify-lockfile:
+    description: "Verify manifest against deterministic SHA-256 lockfile and fail on drift"
+    required: false
+    default: "false"
+  lockfile:
+    description: "Path to mcpgate.lock.json"
+    required: false
+    default: "mcpgate.lock.json"
+  api-url:
+    description: "MCPGate API base URL"
+    required: false
+    default: "https://mcpgate.norynta.com"
+  token:
+    description: "Optional MCPGate Pro Lockfile & Edge Guard Pass token"
+    required: false
+    default: ""
+outputs:
+  score:
+    description: "Numeric MCPGate security score (0-100)"
+    value: ${{ steps.mcpgate.outputs.score }}
+  grade:
+    description: "Letter grade returned by MCPGate (A-F)"
+    value: ${{ steps.mcpgate.outputs.grade }}
+  findings-count:
+    description: "Number of findings reported"
+    value: ${{ steps.mcpgate.outputs.findings-count }}
+  report-url:
+    description: "Public MCPGate report URL"
+    value: ${{ steps.mcpgate.outputs.report-url }}
+  badge-url:
+    description: "Live MCPGate SVG badge URL"
+    value: ${{ steps.mcpgate.outputs.badge-url }}
+  lockfile-status:
+    description: "Lockfile verification status (verified, drifted, skipped, created)"
+    value: ${{ steps.mcpgate.outputs.lockfile-status }}
+runs:
+  using: "composite"
+  steps:
+    - name: Run MCPGate CLI
+      id: mcpgate
+      shell: bash
+      env:
+        MCPGATE_API_URL: ${{ inputs.api-url }}
+        MCPGATE_TOKEN: ${{ inputs.token }}
+      run: |
+        ARGS=(scan "${{ inputs.manifest }}" --fail-under "${{ inputs.fail-under }}" --lockfile "${{ inputs.lockfile }}" --summary)
+        if [ "${{ inputs.verify-lockfile }}" = "true" ]; then
+          ARGS+=(--verify-lockfile)
+        fi
+        node "${{ github.action_path }}/bin/mcpgate.mjs" "${ARGS[@]}"

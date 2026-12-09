@@ -1,0 +1,38 @@
+{
+  "name": "mcpgate",
+  "version": "1.0.0",
+  "description": "Audited MCP manifest scanner and deterministic SHA-256 lockfile guard for CI/CD by Norynta, Inc.",
+  "type": "module",
+  "bin": {
+    "mcpgate": "./bin/mcpgate.mjs"
+  },
+  "files": [
+    "bin/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "tool-poisoning",
+    "lockfile",
+    "supply-chain-security",
+    "github-action",
+    "ai-agents"
+  ],
+  "author": "Norynta, Inc. <support@norynta.com>",
+  "license": "MIT",
+  "homepage": "https://mcpgate.norynta.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/norynta/mcpgate-action.git"
+  }
+}

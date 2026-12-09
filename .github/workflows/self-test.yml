@@ -1,0 +1,43 @@
+name: Self-Test MCPGate Action
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-and-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run unit tests
+        run: npm test
+      - name: Test local lockfile init and verify
+        run: |
+          node bin/mcpgate.mjs init-lock examples/clean-mcp.json --lockfile /tmp/clean.lock.json
+          node bin/mcpgate.mjs verify-lock examples/clean-mcp.json --lockfile /tmp/clean.lock.json
+
+  live-action-smoke:
+    needs: unit-and-lockfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan clean manifest with MCPGate Action
+        uses: ./
+        with:
+          manifest: examples/clean-mcp.json
+          fail-under: "70"
+      - name: Verify poisoned manifest triggers fail-under gate
+        shell: bash
+        run: |
+          set +e
+          node bin/mcpgate.mjs scan examples/poisoned-mcp.json --fail-under 70
+          CODE=$?
+          if [ "$CODE" -eq 0 ]; then
+            echo "Expected poisoned manifest to fail threshold"
+            exit 1
+          fi
+          echo "Poisoned manifest gated as expected (exit $CODE)"
