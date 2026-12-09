@@ -2,8 +2,8 @@ name: "MCPGate Security Scanner & Lockfile Guard"
 description: "Audit mcp.json manifests for tool poisoning, unpinned packages, and credential leaks, and enforce deterministic SHA-256 lockfiles in CI."
 author: "Norynta, Inc."
 branding:
-  icon: "lock"
-  color: "blue"
+  icon: "shield"
+  color: "green"
 inputs:
   manifest:
     description: "Path to the MCP manifest JSON file (e.g. mcp.json, .cursor/mcp.json, claude_desktop_config.json)"

@@ -1,6 +1,6 @@
 {
   "name": "mcpgate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Audited MCP manifest scanner and deterministic SHA-256 lockfile guard for CI/CD by Norynta, Inc.",
   "type": "module",
   "bin": {
