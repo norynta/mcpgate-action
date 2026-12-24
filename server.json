@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.norynta/mcpgate",
+  "title": "MCPGate",
+  "description": "Audit an MCP manifest or OpenAPI spec for poisoned tools and leaked secrets. Free risk score.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mcpgate.norynta.com",
+  "repository": {"url": "https://github.com/norynta/mcpgate-action", "source": "github"},
+  "remotes": [{"type": "streamable-http", "url": "https://mcpgate.norynta.com/mcp"}]
+}
